@@ -9,11 +9,13 @@ export 'core/path/enviroment_type.dart';
 export 'core/safe_storage/safe_storage_file.dart';
 
 class ThanPkgAndroid {
-  static ThanPkgAndroid? _instance;
-  static ThanPkgAndroid get getInstance {
-    _instance ??= ThanPkgAndroid();
-    return _instance!;
-  }
+  static final ThanPkgAndroid instance = ThanPkgAndroid._();
+  ThanPkgAndroid._();
+  factory ThanPkgAndroid() => instance;
+
+  /// use -> `instance`
+  @Deprecated('use instance')
+  static ThanPkgAndroid get getInstance => instance;
 
   final _channel = MethodChannel('than_pkg_android');
 

@@ -3,7 +3,7 @@
 ## Usage
 
 ```dart
-ThanPkgAndroid.getInstance.[whatever you want!]
+ThanPkgAndroid.instance.[whatever you want!]
 ```
 
 ## New Handlers

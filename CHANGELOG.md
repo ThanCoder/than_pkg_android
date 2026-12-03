@@ -1,3 +1,7 @@
+# 0.10.0
+
+- Deprecated `getInstance` -> `instance`
+
 # 0.9.0
 
 - Upgraded `gradle-9.5.0-all`
