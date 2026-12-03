@@ -3,7 +3,7 @@
 import 'package:than_pkg_android/than_pkg_android.dart';
 
 void main() async {
-  final handler = ThanPkgAndroid.getInstance.pathHandler;
+  final handler = ThanPkgAndroid.instance.pathHandler;
 
   await handler.getCachePath();
   await handler.getExternalFilesPath();

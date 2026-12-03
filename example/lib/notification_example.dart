@@ -1,17 +1,17 @@
 import 'package:than_pkg_android/than_pkg_android.dart';
 
 void main() async {
-  if (!await ThanPkgAndroid.getInstance.permissionHandler
+  if (!await ThanPkgAndroid.instance.permissionHandler
       .isNotificationPermission()) {
-    await ThanPkgAndroid.getInstance.permissionHandler
+    await ThanPkgAndroid.instance.permissionHandler
         .requestNotificationPermission();
   }
   // simple
-  final simple = ThanPkgAndroid.getInstance.simpleNotificationHandler;
+  final simple = ThanPkgAndroid.instance.simpleNotificationHandler;
   await simple.showProgress('title', 'content');
   await simple.updateProgress(50, '1mb');
   //multi noti
-  final noti = ThanPkgAndroid.getInstance.notificationHandler;
+  final noti = ThanPkgAndroid.instance.notificationHandler;
   await noti.show(1, title: 'title 1', content: 'content 1');
   await noti.show(2, title: 'title 2', content: 'content 2');
   await noti.updateProgress(1, 50);

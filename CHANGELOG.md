@@ -1,6 +1,6 @@
 # 0.10.0
 
-- Deprecated `getInstance` -> `instance`
+- Deprecated `instance` -> `instance`
 
 # 0.9.0
 

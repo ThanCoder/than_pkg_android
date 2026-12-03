@@ -3,25 +3,24 @@
 
 import 'dart:ffi' as ffi;
 import 'dart:math' as math;
+
 import 'package:ffi/ffi.dart';
 import 'package:than_pkg_android/than_pkg_android.dart';
 
-typedef FfiAndroidUpdateTextureNative =
-    ffi.Void Function(
-      ffi.Int64 surfacePointer,
-      ffi.Pointer<ffi.Uint8> ffmpegBuffer,
-      ffi.Uint32 width,
-      ffi.Uint32 height,
-    );
+typedef FfiAndroidUpdateTextureNative = ffi.Void Function(
+  ffi.Int64 surfacePointer,
+  ffi.Pointer<ffi.Uint8> ffmpegBuffer,
+  ffi.Uint32 width,
+  ffi.Uint32 height,
+);
 
 // 2. Dart ဘက်ကနေ အသုံးပြုမယ့် Function Signature
-typedef FfiAndroidUpdateTextureDart =
-    void Function(
-      int surfacePointer,
-      ffi.Pointer<ffi.Uint8> ffmpegBuffer,
-      int width,
-      int height,
-    );
+typedef FfiAndroidUpdateTextureDart = void Function(
+  int surfacePointer,
+  ffi.Pointer<ffi.Uint8> ffmpegBuffer,
+  int width,
+  int height,
+);
 
 // Native Library Loader Class တစ်ခု ဆောက်ထားလိုက်ပါ
 class NativeTextureManager {
@@ -58,7 +57,7 @@ Future<void> testTextureColor(
   int width = 200,
   int height = 200,
 }) async {
-  final handler = ThanPkgAndroid.getInstance.textureHandler;
+  final handler = ThanPkgAndroid.instance.textureHandler;
 
   // ၂။ Surface Pointer လှမ်းယူမယ်
   int surfacePointer = await handler.getSurfacePointer(

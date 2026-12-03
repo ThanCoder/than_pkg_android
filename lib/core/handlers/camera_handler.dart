@@ -8,14 +8,14 @@ class CameraHandler {
   String _getMethod(String methodName) => '$_key/$methodName';
 
   /// ### Example
-  /// 
+  ///
   /// ```dart
-  /// final per = ThanPkgAndroid.getInstance.permissionHandler;
+  /// final per = ThanPkgAndroid.instance.permissionHandler;
   /// if (!await per.isCameraPermission()) {
   ///   await per.requestCameraPermission();
   /// }
   ///
-  /// final pkg = ThanPkgAndroid.getInstance.cameraHandler;
+  /// final pkg = ThanPkgAndroid.instance.cameraHandler;
   /// final hasFlashlight = await pkg.hasFlashlight();
   ///
   /// print('Dev: hasFlashlight: $hasFlashlight');
@@ -45,7 +45,7 @@ class CameraHandler {
   ///
   ///### Uri -> Path
   ///```dart
-  ///final handler = ThanPkgAndroid.getInstance.uriHandler;
+  ///final handler = ThanPkgAndroid.instance.uriHandler;
   ///
   ///await handler.copyContentToFile(
   ///  '[content://com.android.fileexplorer.myprovider/external_files]',

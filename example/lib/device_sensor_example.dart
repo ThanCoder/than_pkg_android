@@ -42,7 +42,7 @@ class _MyAppState extends State<MyApp> {
   StreamSubscription<dynamic>? _sub;
 
   void init() async {
-    _sub = ThanPkgAndroid.getInstance.deviceSensorHandler.accelerometerStream
+    _sub = ThanPkgAndroid.instance.deviceSensorHandler.accelerometerStream
         .listen((event) {
           print('ThanDev: Stream -> $event');
           data = event.toString();
@@ -61,7 +61,7 @@ class _MyAppState extends State<MyApp> {
       floatingActionButton: FloatingActionButton(
         onPressed: () async {
           print('ThanDev: Start');
-          final app = ThanPkgAndroid.getInstance.deviceSensorHandler;
+          final app = ThanPkgAndroid.instance.deviceSensorHandler;
           print('ThanDev: ${await app.getAccelerometerValues()}');
         },
       ),

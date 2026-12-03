@@ -15,7 +15,7 @@ class VideoListListenerExample extends StatefulWidget {
 }
 
 class VideoListListenerExampleState extends State<VideoListListenerExample> {
-  final mediaSelector = ThanPkgAndroid.getInstance.mediaSelector;
+  final mediaSelector = ThanPkgAndroid.instance.mediaSelector;
   List<MediaFile> videos = [];
   StreamSubscription? _subscription;
 
@@ -36,7 +36,7 @@ class VideoListListenerExampleState extends State<VideoListListenerExample> {
   String? cachePath;
 
   Future<void> _loadVideos() async {
-    cachePath = await ThanPkgAndroid.getInstance.pathHandler.getCachePath();
+    cachePath = await ThanPkgAndroid.instance.pathHandler.getCachePath();
     final data = await mediaSelector.fetchVideos();
     setState(() {
       videos = data;
@@ -87,7 +87,7 @@ class VideoListListenerExampleState extends State<VideoListListenerExample> {
     }
 
     return FutureBuilder(
-      future: ThanPkgAndroid.getInstance.videoHandler.saveThumbnail(
+      future: ThanPkgAndroid.instance.videoHandler.saveThumbnail(
         video.path,
         cacheFile.path,
       ),

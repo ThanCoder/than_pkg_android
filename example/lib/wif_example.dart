@@ -3,7 +3,7 @@
 import 'package:than_pkg_android/than_pkg_android.dart';
 
 void main() async {
-  final handler = ThanPkgAndroid.getInstance.wifiHandler;
+  final handler = ThanPkgAndroid.instance.wifiHandler;
 
   final details = await handler.getWifiDetails();
 

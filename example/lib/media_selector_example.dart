@@ -4,12 +4,12 @@ import 'package:than_pkg_android/than_pkg_android.dart';
 
 void main() async {
   // check storage permission
-  final per = ThanPkgAndroid.getInstance.storagePermissionHandler;
+  final per = ThanPkgAndroid.instance.storagePermissionHandler;
   if (!await per.isStoragePermissionGranted()) {
     await per.requestStoragePermission();
   }
 
-  final mediaSelector = ThanPkgAndroid.getInstance.mediaSelector;
+  final mediaSelector = ThanPkgAndroid.instance.mediaSelector;
 
   ///result android uris
   // List<MediaFile> audioFiles = await mediaSelector.fetchAudio();

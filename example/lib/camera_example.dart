@@ -3,7 +3,7 @@
 import 'package:than_pkg_android/than_pkg_android.dart';
 
 void main() async {
-  final handler = ThanPkgAndroid.getInstance.cameraHandler;
+  final handler = ThanPkgAndroid.instance.cameraHandler;
 
   final imagPath = await handler.takePicture();
   //ThanDev: /data/user/0/com.example.than_pkg_android_example/cache/JPEG_20260713_164620_6235099976124367143.jpg

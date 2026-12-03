@@ -13,8 +13,8 @@ class FileSelector {
   /// - [localOnly] `true` ဆိုလျှင် Device ထဲက ဖိုင်များကိုပဲ ပြပေးမည် (Google Drive စသည်တို့ မပါဝင်ပါ)။
   ///
   /// ### use uriHandler
-  /// - `ThanPkgAndroid.getInstance.uriHandler.copyContentToFile(contentUri,outpath,)`;
-  /// - `ThanPkgAndroid.getInstance.uriHandler.moveContentToFile(contentUri, outpath)`;
+  /// - `ThanPkgAndroid.instance.uriHandler.copyContentToFile(contentUri,outpath,)`;
+  /// - `ThanPkgAndroid.instance.uriHandler.moveContentToFile(contentUri, outpath)`;
   ///
   Future<List<String>> pickFiles({
     bool multiple = false,
@@ -23,13 +23,15 @@ class FileSelector {
     bool localOnly = true,
   }) async {
     try {
-      final List<dynamic>? result = await _channel
-          .invokeListMethod<dynamic>('$_key/pickFile', {
-            'multiple': multiple,
-            'title': title,
-            'mimeType': mimeType,
-            'localOnly': localOnly,
-          });
+      final List<dynamic>? result = await _channel.invokeListMethod<dynamic>(
+        '$_key/pickFile',
+        {
+          'multiple': multiple,
+          'title': title,
+          'mimeType': mimeType,
+          'localOnly': localOnly,
+        },
+      );
 
       // null ပြန်မယ့်အစား empty list [] ပဲ ပြန်ပေးလိုက်မယ်
       if (result == null) return [];

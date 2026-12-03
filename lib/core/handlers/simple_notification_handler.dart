@@ -22,9 +22,9 @@ class SimpleNotificationHandler {
   /// ### Check Runtime Permission
   ///
   /// ```dart
-  ///  if (!await ThanPkgAndroid.getInstance.permissionHandler
+  ///  if (!await ThanPkgAndroid.instance.permissionHandler
   ///     .isNotificationPermission()) {
-  ///   await ThanPkgAndroid.getInstance.permissionHandler
+  ///   await ThanPkgAndroid.instance.permissionHandler
   ///       .requestNotificationPermission();
   /// }
   /// ```
@@ -47,9 +47,9 @@ class SimpleNotificationHandler {
   /// ### Check Runtime Permission
   ///
   /// ```dart
-  ///  if (!await ThanPkgAndroid.getInstance.permissionHandler
+  ///  if (!await ThanPkgAndroid.instance.permissionHandler
   /// .isNotificationPermission()) {
-  ///   await ThanPkgAndroid.getInstance.permissionHandler
+  ///   await ThanPkgAndroid.instance.permissionHandler
   /// .requestNotificationPermission();
   /// }
   /// ```
@@ -90,8 +90,6 @@ class SimpleNotificationHandler {
     return res ?? false;
   }
 }
-
-
 
 /*
 

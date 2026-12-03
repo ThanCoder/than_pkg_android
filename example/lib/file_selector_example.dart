@@ -4,13 +4,13 @@ import 'package:than_pkg_android/than_pkg_android.dart';
 
 void main() async {
   // check storage permission
-  final per = ThanPkgAndroid.getInstance.storagePermissionHandler;
+  final per = ThanPkgAndroid.instance.storagePermissionHandler;
   if (!await per.isStoragePermissionGranted()) {
     await per.requestStoragePermission();
   }
 
   print('ThanDev: Start');
-  final selector = ThanPkgAndroid.getInstance.fileSelector;
+  final selector = ThanPkgAndroid.instance.fileSelector;
 
   ///result android uris
   List<String> files = await selector.pickFiles();
@@ -20,13 +20,13 @@ void main() async {
   print('ThanDev: $files');
 
   //you nedd to use `uriHandler`
-  final uriHandler = ThanPkgAndroid.getInstance.uriHandler;
+  final uriHandler = ThanPkgAndroid.instance.uriHandler;
 
-  final outPath = ThanPkgAndroid.getInstance.pathHandler
+  final outPath = ThanPkgAndroid.instance.pathHandler
       .getDeviceStoragePath(); // /storage/emulated/0/
 
   await uriHandler.copyContentToFile(files.first, '$outPath/test.png');
   print('ThanDev: $outPath/test.png');
 
-  ThanPkgAndroid.getInstance.osHandler.showToast('Copied');
+  ThanPkgAndroid.instance.osHandler.showToast('Copied');
 }

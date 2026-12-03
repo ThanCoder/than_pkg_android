@@ -19,7 +19,7 @@ class _TextureExampleState extends State<TextureExample> {
   @override
   void dispose() {
     if (textureId != null) {
-      ThanPkgAndroid.getInstance.textureHandler.releaseTexture(textureId!);
+      ThanPkgAndroid.instance.textureHandler.releaseTexture(textureId!);
     }
     super.dispose();
   }
@@ -39,7 +39,7 @@ class _TextureExampleState extends State<TextureExample> {
         onPressed: () async {
           print('ThanDev: Start');
 
-          final handler = ThanPkgAndroid.getInstance.textureHandler;
+          final handler = ThanPkgAndroid.instance.textureHandler;
           // if (textureId != null) {
           //   await handler.releaseTexture(textureId!);
           //   textureId = null;

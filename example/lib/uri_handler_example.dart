@@ -3,7 +3,7 @@
 import 'package:than_pkg_android/than_pkg_android.dart';
 
 void main() async {
-  final handler = ThanPkgAndroid.getInstance.uriHandler;
+  final handler = ThanPkgAndroid.instance.uriHandler;
 
   await handler.copyContentToFile(
     '[content://com.android.fileexplorer.myprovider/external_files]',

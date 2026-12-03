@@ -44,14 +44,14 @@ class _MyAppState extends State<MyApp> {
     return FloatingActionButton(
       onPressed: () async {
         print('ThanDev: Start');
-        final per = ThanPkgAndroid.getInstance.permissionHandler;
+        final per = ThanPkgAndroid.instance.permissionHandler;
         // check storage permission
         if (!await per.isStoragePermission()) {
           await per.requestStoragePermission();
           return;
         }
 
-        final pkg = ThanPkgAndroid.getInstance.mediaSelector;
+        final pkg = ThanPkgAndroid.instance.mediaSelector;
         final list = await pkg.fetchAudio();
         if (list.isEmpty) return;
         print(list.first);

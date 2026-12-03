@@ -60,7 +60,7 @@ ThanPkgAndroid.instance.[whatever you want!]
 ### InfoHandler Example
 
 ```dart
-final pkg = ThanPkgAndroid.getInstance.infoHandler;
+final pkg = ThanPkgAndroid.instance.infoHandler;
 
 await pkg.getAndroidInfo();
 await pkg.getAppInfo();
@@ -76,7 +76,7 @@ await pkg.getStorageInfo();
 ### WifiHandler
 
 ```dart
-final handler = ThanPkgAndroid.getInstance.wifiHandler;
+final handler = ThanPkgAndroid.instance.wifiHandler;
 
 handler.getWifiDetails()
 ```
@@ -84,7 +84,7 @@ handler.getWifiDetails()
 ### VideoHandler
 
 ```dart
-final handler = ThanPkgAndroid.getInstance.videoHandler;
+final handler = ThanPkgAndroid.instance.videoHandler;
 
 handler.getDuration(path)
 handler.getThumbnail(path)
@@ -96,7 +96,7 @@ handler.saveThumbnail(path, savePath)
 [Example](https://github.com/ThanCoder/than_pkg_android/blob/main/example/lib/texture_example.dart)
 
 ```dart
-final handler = ThanPkgAndroid.getInstance.textureHandler;
+final handler = ThanPkgAndroid.instance.textureHandler;
 
 handler.createTexture()
 handler.getSurfacePointer(textureId, width: width, height: height)
@@ -121,7 +121,7 @@ testTextureColor(textureId!);
 ### StoragePermissionHandler
 
 ```dart
-final handler = ThanPkgAndroid.getInstance.storagePermissionHandler;
+final handler = ThanPkgAndroid.instance.storagePermissionHandler;
 
 handler.isStoragePermissionGranted()
 handler.requestStoragePermission()
@@ -130,7 +130,7 @@ handler.requestStoragePermission()
 ### SoundHandler
 
 ```dart
-final handler = ThanPkgAndroid.getInstance.soundHandler;
+final handler = ThanPkgAndroid.instance.soundHandler;
 
 handler.getVolume()
 handler.setVolume(volume)
@@ -144,13 +144,13 @@ handler.setVolume(volume)
 
 ```dart
 /// Check Runtime Permission
- if (!await ThanPkgAndroid.getInstance.permissionHandler
+ if (!await ThanPkgAndroid.instance.permissionHandler
     .isNotificationPermission()) {
-  await ThanPkgAndroid.getInstance.permissionHandler
+  await ThanPkgAndroid.instance.permissionHandler
       .requestNotificationPermission();
 }
 
-final handler = ThanPkgAndroid.getInstance.notificationHandler;
+final handler = ThanPkgAndroid.instance.notificationHandler;
 
 handler.show(id, title: title, content: content)
 handler.updateProgress(id, progress)
@@ -167,12 +167,12 @@ handler.getChannelId()
 
 ```dart
 /// Check Runtime Permission
- if (!await ThanPkgAndroid.getInstance.permissionHandler
+ if (!await ThanPkgAndroid.instance.permissionHandler
     .isNotificationPermission()) {
-  await ThanPkgAndroid.getInstance.permissionHandler
+  await ThanPkgAndroid.instance.permissionHandler
       .requestNotificationPermission();
 }
-final handler = ThanPkgAndroid.getInstance.simpleNotificationHandler;
+final handler = ThanPkgAndroid.instance.simpleNotificationHandler;
 
 handler.showInfo(title, content)
 handler.showProgress(title, content)
@@ -185,7 +185,7 @@ handler.getChannelId()
 ### PrivacyHandler
 
 ```dart
-final handler = ThanPkgAndroid.getInstance.privacyHandler;
+final handler = ThanPkgAndroid.instance.privacyHandler;
 
 handler.disableSecure()
 handler.enableSecure()
@@ -194,7 +194,7 @@ handler.enableSecure()
 ### PermissionHandler
 
 ```dart
-final handler = ThanPkgAndroid.getInstance.permissionHandler;
+final handler = ThanPkgAndroid.instance.permissionHandler;
 
 // **************Check************** /
 handler.isAudioRecordPermission()
@@ -225,7 +225,7 @@ handler.requestStoragePermission()
 ### OsHandler
 
 ```dart
-final handler = ThanPkgAndroid.getInstance.osHandler;
+final handler = ThanPkgAndroid.instance.osHandler;
 
 handler.getOsBuildInfo()
 handler.keepScreenOn(enabled)
@@ -238,7 +238,7 @@ handler.takeScreenshot()
 ### OrientationHandler
 
 ```dart
-final handler = ThanPkgAndroid.getInstance.orientationHandler;
+final handler = ThanPkgAndroid.instance.orientationHandler;
 
 handler.getOrientation()
 handler.setOrientation(mode)
@@ -247,7 +247,7 @@ handler.setOrientation(mode)
 ### NetworkManager
 
 ```dart
-final handler = ThanPkgAndroid.getInstance.networkManager;
+final handler = ThanPkgAndroid.instance.networkManager;
 
 handler.checkNetworkStatus()
 handler.networkStatusStream
@@ -256,7 +256,7 @@ handler.networkStatusStream
 ### NativeDownload Manager
 
 ```dart
-final handler = ThanPkgAndroid.getInstance.nativeDownloadManager;
+final handler = ThanPkgAndroid.instance.nativeDownloadManager;
 
 handler.enqueue(url, filename: filename)
 handler.resume(downloadId)
@@ -267,7 +267,7 @@ handler.cancel(downloadId)
 ### MediaSelector
 
 ```dart
-final handler = ThanPkgAndroid.getInstance.mediaSelector;
+final handler = ThanPkgAndroid.instance.mediaSelector;
 
 handler.fetchAudio()
 handler.fetchImages()
@@ -278,7 +278,7 @@ handler.onMediaChanged
 ### Launch Handler
 
 ```dart
-final handler = ThanPkgAndroid.getInstance.launchHandler;
+final handler = ThanPkgAndroid.instance.launchHandler;
 
 handler.launchFile(filePath)
 handler.launchUrl(url)
@@ -302,7 +302,7 @@ handler.openExternalBrowser(url)
 ```
 
 ```dart
-final handler = ThanPkgAndroid.getInstance.intentTransferHandler;
+final handler = ThanPkgAndroid.instance.intentTransferHandler;
 
 handler.getInitialData()
 handler.receiveDataStream
@@ -311,7 +311,7 @@ handler.receiveDataStream
 ### DeviceSensor Handler
 
 ```dart
-final handler = ThanPkgAndroid.getInstance.deviceSensorHandler;
+final handler = ThanPkgAndroid.instance.deviceSensorHandler;
 
 handler.getAccelerometerValues()
 handler.accelerometerStream;
@@ -321,7 +321,7 @@ handler.accelerometerStream;
 
 ```dart
 
-final handler = ThanPkgAndroid.getInstance.cameraHandler;
+final handler = ThanPkgAndroid.instance.cameraHandler;
 
 handler.hasFlashlight()
 handler.takePicture()
@@ -331,7 +331,7 @@ handler.toggleTorch()
 ### Brightness Handler
 
 ```dart
-final handler = ThanPkgAndroid.getInstance.brightnessHandler;
+final handler = ThanPkgAndroid.instance.brightnessHandler;
 
 handler.getScreenBrightness(volume)
 handler.setScreenBrightness(brightness)
@@ -340,7 +340,7 @@ handler.setScreenBrightness(brightness)
 ### AppSetting Handler
 
 ```dart
-final handler = ThanPkgAndroid.getInstance.appSettingHandler;
+final handler = ThanPkgAndroid.instance.appSettingHandler;
 
 handler.openAboutSettings();
 handler.openAccessibilitySettings()
@@ -375,14 +375,14 @@ handler.openWifiSettings()
 ### Flutter Utils
 
 ```dart
-final handler = ThanPkgAndroid.getInstance.flutterUtils;
+final handler = ThanPkgAndroid.instance.flutterUtils;
 handler.toggleFullscreen(isFullscreen);
 ```
 
 ### SafeStorage Handler
 
 ```dart
-final handler = ThanPkgAndroid.getInstance.safeStorage;
+final handler = ThanPkgAndroid.instance.safeStorage;
 
 handler.checkFolderPermission(treeUri);
 handler.requestFolderPermission();
@@ -395,7 +395,7 @@ handler.writeFileData(parentUri: parentUri, fileName: fileName, bytes: bytes);
 ### Pdf Handler
 
 ```dart
-final handler = ThanPkgAndroid.getInstance.pdfHandler;
+final handler = ThanPkgAndroid.instance.pdfHandler;
 
 handler.saveToThumbnail(pdfPathOrUri: pdfPathOrUri, targetPath: targetPath);
 handler.getPage(pdfPathOrUri: pdfPathOrUri);
@@ -406,13 +406,13 @@ handler.getPageCount(pdfPathOrUri);
 
 ```dart
 // check storage permission
-final per = ThanPkgAndroid.getInstance.storagePermissionHandler;
+final per = ThanPkgAndroid.instance.storagePermissionHandler;
 if (!await per.isStoragePermissionGranted()) {
 await per.requestStoragePermission();
 }
 
 print('ThanDev: Start');
-final selector = ThanPkgAndroid.getInstance.fileSelector;
+final selector = ThanPkgAndroid.instance.fileSelector;
 
 ///result android uris
 List<String> files = await selector.pickFiles();
@@ -422,22 +422,22 @@ List<String> files = await selector.pickFiles();
 print('ThanDev: $files');
 
 //you nedd to use `uriHandler`
-final uriHandler = ThanPkgAndroid.getInstance.uriHandler;
+final uriHandler = ThanPkgAndroid.instance.uriHandler;
 
-final outPath = ThanPkgAndroid.getInstance.pathHandler
+final outPath = ThanPkgAndroid.instance.pathHandler
     .getDeviceStoragePath(); // /storage/emulated/0/
 
 await uriHandler.copyContentToFile(files.first, '$outPath/test.png');
 print('ThanDev: $outPath/test.png');
 
-ThanPkgAndroid.getInstance.osHandler.showToast('Copied');
+ThanPkgAndroid.instance.osHandler.showToast('Copied');
 ```
 
 ### Battery Manger Example
 
 ```dart
 StreamSubscription<ThanBatteryInfo>
-sub = ThanPkgAndroid.getInstance.batteryManager.batteryInfoStream.listen((
+sub = ThanPkgAndroid.instance.batteryManager.batteryInfoStream.listen((
 event,
 ) {
 print('ThanDev: Stream-> $event');
@@ -449,7 +449,7 @@ print('ThanDev: Stream-> $event');
 sub.cancel();
 
 // one time
-ThanPkgAndroid.getInstance.batteryManager.getBatteryInfo();
+ThanPkgAndroid.instance.batteryManager.getBatteryInfo();
 
 /// ThanBatteryInfo(batteryLevel: 100, isCharging: true, powerSource: USB, health: GOOD, temperature: 33.400001525878906, voltage: 4403, technology: Li-poly)
 
@@ -462,7 +462,7 @@ ThanPkgAndroid.getInstance.batteryManager.getBatteryInfo();
 ### I Will Work-> `[content://]` Kotlin Return URI
 
 ```dart
-final handler = ThanPkgAndroid.getInstance.uriHandler;
+final handler = ThanPkgAndroid.instance.uriHandler;
 
 await handler.copyContentToFile(
     '[content://com.android.fileexplorer.myprovider/external_files]',
@@ -477,7 +477,7 @@ await handler.moveContentToFile(
 ### Path Handler
 
 ```dart
-final handler = ThanPkgAndroid.getInstance.pathHandler;
+final handler = ThanPkgAndroid.instance.pathHandler;
 
 await handler.getCachePath();
 await handler.getExternalFilesPath();
@@ -508,7 +508,7 @@ class SafeStorageExample extends StatefulWidget {
 }
 
 class _SafeStorageExampleState extends State<SafeStorageExample> {
-  final safeStorage = ThanPkgAndroid.getInstance.safeStorage;
+  final safeStorage = ThanPkgAndroid.instance.safeStorage;
 
   String? treeUri;
 

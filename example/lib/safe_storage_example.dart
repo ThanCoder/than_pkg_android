@@ -11,7 +11,7 @@ class SafeStorageExample extends StatefulWidget {
 }
 
 class _SafeStorageExampleState extends State<SafeStorageExample> {
-  final safeStorage = ThanPkgAndroid.getInstance.safeStorage;
+  final safeStorage = ThanPkgAndroid.instance.safeStorage;
 
   String? treeUri;
 

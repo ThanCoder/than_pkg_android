@@ -7,7 +7,7 @@ import 'package:than_pkg_android/than_pkg_android.dart';
 
 void main() async {
   StreamSubscription<ThanBatteryInfo>
-  sub = ThanPkgAndroid.getInstance.batteryManager.batteryInfoStream.listen((
+  sub = ThanPkgAndroid.instance.batteryManager.batteryInfoStream.listen((
     event,
   ) {
     print('ThanDev: Stream-> $event');
@@ -19,7 +19,7 @@ void main() async {
   sub.cancel();
 
   // one time
-  ThanPkgAndroid.getInstance.batteryManager.getBatteryInfo();
+  ThanPkgAndroid.instance.batteryManager.getBatteryInfo();
 
   /// ThanBatteryInfo(batteryLevel: 100, isCharging: true, powerSource: USB, health: GOOD, temperature: 33.400001525878906, voltage: 4403, technology: Li-poly)
 }
